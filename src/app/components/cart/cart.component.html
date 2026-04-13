@@ -1,0 +1,90 @@
+<div class="page">
+
+  <div class="header">
+    <button class="btn-back" (click)="router.navigate(['/productos'])">← Volver</button>
+    <h1>Carrito de compras</h1>
+    <span class="badge-count">{{ totalItems }} items</span>
+  </div>
+
+  <div class="layout">
+
+    <div class="products-panel">
+      <h2>Productos disponibles</h2>
+      <div class="products-grid">
+
+        <div class="product-card"
+          *ngFor="let p of products"
+          [class.out-of-stock]="p.stock === 0">
+          <div class="product-info">
+            <p class="product-name">{{ p.name }}</p>
+            <p class="product-desc">{{ p.description }}</p>
+            <div class="product-meta">
+              <span class="price">${{ p.price | number:'1.0-0' }}</span>
+              <span class="stock" [class.stock--low]="p.stock <= 5">
+                Stock: {{ p.stock }}
+              </span>
+            </div>
+          </div>
+          <button class="btn-add"
+            [disabled]="p.stock === 0 || adding === p.id"
+            (click)="addToCart(p)">
+            {{ adding === p.id ? '...' : p.stock === 0 ? 'Sin stock' : '+ Agregar' }}
+          </button>
+        </div>
+
+        <p class="empty" *ngIf="products.length === 0">Cargando productos...</p>
+      </div>
+    </div>
+
+    <div class="cart-panel">
+      <h2>Mi carrito</h2>
+
+      <div class="cart-empty" *ngIf="!cart || cart.items.length === 0">
+        <p>El carrito está vacío</p>
+        <span>Agrega productos desde la lista</span>
+      </div>
+
+      <ng-container *ngIf="cart && cart.items.length > 0">
+        <div class="cart-items">
+          <div class="cart-item" *ngFor="let item of cart.items">
+            <div class="cart-item-info">
+              <p class="cart-item-name">{{ item.nameProduct }}</p>
+              <p class="cart-item-price">${{ item.price | number:'1.0-0' }} c/u</p>
+            </div>
+            <div class="cart-item-controls">
+              <button class="qty-btn"
+                (click)="changeQuantity(item.productoId, item.Quantity - 1)">−</button>
+              <span class="qty-value">{{ item.Quantity }}</span>
+              <button class="qty-btn"
+                (click)="changeQuantity(item.productoId, item.Quantity + 1)">+</button>
+            </div>
+            <div class="cart-item-total">
+              ${{ item.subtotal | number:'1.0-0' }}
+            </div>
+            <button class="btn-remove" (click)="removeItem(item.productoId)">✕</button>
+          </div>
+        </div>
+
+        <div class="cart-summary">
+          <div class="summary-row">
+            <span>Subtotal ({{ totalItems }} items)</span>
+            <span>${{ totalPrice | number:'1.0-0' }}</span>
+          </div>
+          <div class="summary-row summary-total">
+            <span>Total</span>
+            <span>${{ totalPrice | number:'1.0-0' }}</span>
+          </div>
+          <button class="btn-confirm"
+            [disabled]="confirming"
+            (click)="confirmOrder()">
+            {{ confirming ? 'Procesando...' : 'Confirmar pedido' }}
+          </button>
+          <button class="btn-clear" (click)="onClearCart()">
+            Vaciar carrito
+          </button>
+        </div>
+      </ng-container>
+    </div>
+
+  </div>
+</div>

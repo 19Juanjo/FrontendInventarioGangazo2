@@ -1,0 +1,28 @@
+<nav class="navbar" *ngIf="isLoggedIn">
+  <div class="navbar-brand">
+    <span class="brand-dot"></span>
+    <span class="brand-name">Gangazo</span>
+  </div>
+
+  <div class="navbar-links">
+
+    <!-- Cliente -->
+    <ng-container *ngIf="!isAdmin">
+      <a routerLink="/productos" routerLinkActive="active">Productos</a>
+      <a routerLink="/carrito" routerLinkActive="active">Carrito</a>
+      <a routerLink="/mis-pedidos" routerLinkActive="active">Mis pedidos</a>
+    </ng-container>
+
+    <!-- Admin -->
+    <ng-container *ngIf="isAdmin">
+      <a routerLink="/productos" routerLinkActive="active">Productos</a>
+      <a routerLink="/admin/ordenes" routerLinkActive="active">Órdenes</a>
+    </ng-container>
+
+  </div>
+
+  <div class="navbar-right">
+    <span class="username">{{ username }}</span>
+    <button class="btn-logout" (click)="logout()">Cerrar sesión</button>
+  </div>
+</nav>

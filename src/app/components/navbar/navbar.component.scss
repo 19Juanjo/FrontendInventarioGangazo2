@@ -1,0 +1,86 @@
+.navbar {
+  display: flex;
+  align-items: center;
+  height: 52px;
+  padding: 0 1.5rem;
+  background: #fff;
+  border-bottom: 1px solid #e8e8e5;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+
+  .navbar-brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-right: 2rem;
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      background: #1a1a1a;
+      border-radius: 50%;
+    }
+
+    .brand-name {
+      font-size: 15px;
+      font-weight: 500;
+      color: #1a1a1a;
+    }
+  }
+
+  .navbar-links {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex: 1;
+
+    a {
+      padding: 0 12px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      font-size: 13px;
+      color: #666;
+      text-decoration: none;
+      border-radius: 8px;
+      transition: background 0.15s, color 0.15s;
+
+      &:hover {
+        background: #f5f5f3;
+        color: #1a1a1a;
+      }
+
+      &.active {
+        background: #f5f5f3;
+        color: #1a1a1a;
+        font-weight: 500;
+      }
+    }
+  }
+
+  .navbar-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    .username {
+      font-size: 13px;
+      color: #888;
+    }
+
+    .btn-logout {
+      height: 32px;
+      padding: 0 14px;
+      background: transparent;
+      border: 1px solid #e0e0dc;
+      border-radius: 8px;
+      font-size: 13px;
+      color: #1a1a1a;
+      cursor: pointer;
+      transition: opacity 0.15s;
+
+      &:hover { opacity: 0.7; }
+    }
+  }
+}

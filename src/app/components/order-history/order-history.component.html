@@ -1,0 +1,38 @@
+<div class="page">
+
+  <div class="header">
+    <button class="btn-back" (click)="router.navigate(['/productos'])">← Volver</button>
+    <h1>Mis pedidos</h1>
+  </div>
+
+  <div class="loading" *ngIf="loading">Cargando...</div>
+  <div class="error-badge" *ngIf="errorMsg">{{ errorMsg }}</div>
+
+  <div class="empty" *ngIf="!loading && orders.length === 0">
+    <p>No tienes pedidos aún</p>
+    <span>Realiza tu primera compra</span>
+  </div>
+
+  <div class="orders-list" *ngIf="!loading && orders.length > 0">
+    <div class="order-card" *ngFor="let order of orders">
+
+      <div class="order-header">
+        <div>
+          <span class="order-id">Pedido #{{ order.id }}</span>
+          <span class="order-date">{{ order.date | date:'dd/MM/yyyy HH:mm' }}</span>
+        </div>
+        <span class="order-total">${{ order.total | number:'1.0-0' }}</span>
+      </div>
+
+      <div class="order-items">
+        <div class="order-item" *ngFor="let item of order.items">
+          <span class="item-name">{{ item.name }}</span>
+          <span class="item-qty">x{{ item.quantity }}</span>
+          <span class="item-price">${{ item.price * item.quantity | number:'1.0-0' }}</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>

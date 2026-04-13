@@ -1,0 +1,33 @@
+<div class="form-card" *ngIf="isAdmin">
+  <h3>{{ form.value.id ? 'Editar producto' : 'Crear producto' }}</h3>
+
+  <form [formGroup]="form" (ngSubmit)="save()">
+
+    <div class="field">
+      <label>Nombre</label>
+      <input formControlName="name" type="text" placeholder="Nombre del producto" />
+    </div>
+
+    <div class="field">
+      <label>Descripción</label>
+      <input formControlName="description" type="text" placeholder="Descripción" />
+    </div>
+
+    <div class="field-row">
+      <div class="field">
+        <label>Precio</label>
+        <input formControlName="price" type="number" placeholder="0.00" />
+      </div>
+      <div class="field">
+        <label>Stock</label>
+        <input formControlName="stock" type="number" placeholder="0" />
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit">{{ form.value.id ? 'Actualizar' : 'Guardar' }}</button>
+      <button type="button" class="btn-secondary" (click)="resetForm()">Limpiar</button>
+    </div>
+
+  </form>
+</div>

@@ -1,0 +1,45 @@
+<div class="auth-wrapper">
+  <div class="auth-card">
+
+    <div class="brand"></div>
+    <h2>Crear cuenta</h2>
+    <p class="subtitle">Completa los datos para registrarte</p>
+
+    <div class="error-badge" *ngIf="errorMsg">{{ errorMsg }}</div>
+    <div class="success-badge" *ngIf="successMsg">{{ successMsg }}</div>
+
+    <form [formGroup]="form" (ngSubmit)="onSubmit()">
+
+      <div class="field">
+        <label>Usuario</label>
+        <input formControlName="username" type="text" placeholder="tu_usuario" />
+        <span class="field-error" *ngIf="form.get('username')?.invalid && form.get('username')?.touched">
+          El usuario es requerido
+        </span>
+      </div>
+
+      <div class="field">
+        <label>Email</label>
+        <input formControlName="email" type="email" placeholder="correo@ejemplo.com" />
+        <span class="field-error" *ngIf="form.get('email')?.invalid && form.get('email')?.touched">
+          Email inválido
+        </span>
+      </div>
+
+      <div class="field">
+        <label>Contraseña</label>
+        <input formControlName="password" type="password" placeholder="••••••••" />
+        <span class="field-error" *ngIf="form.get('password')?.invalid && form.get('password')?.touched">
+          Mínimo 6 caracteres
+        </span>
+      </div>
+
+      <button type="submit" [disabled]="form.invalid || loading">
+        {{ loading ? 'Registrando...' : 'Crear cuenta' }}
+      </button>
+
+    </form>
+
+    <p class="footer-link">¿Ya tienes cuenta? <a routerLink="/login">Inicia sesión</a></p>
+  </div>
+</div>

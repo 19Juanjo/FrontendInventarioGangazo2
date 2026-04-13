@@ -1,0 +1,29 @@
+<div class="products-wrapper">
+
+  <div class="products-header">
+    <h2>Productos</h2>
+    <button class="btn-new" *ngIf="isAdmin" (click)="create()">+ Nuevo producto</button>
+  </div>
+
+  <app-product-form
+    *ngIf="isAdmin"
+    [product]="selectedProduct"
+    [isAdmin]="isAdmin"
+    (saved)="onSaved()">
+  </app-product-form>
+
+  <div class="products-list">
+    <app-product-card
+      *ngFor="let p of products"
+      [product]="p"
+      [isAdmin]="isAdmin"
+      (edit)="edit($event)"
+      (delete)="delete($event)">
+    </app-product-card>
+
+    <div class="empty" *ngIf="products.length === 0">
+      No hay productos disponibles.
+    </div>
+  </div>
+
+</div>

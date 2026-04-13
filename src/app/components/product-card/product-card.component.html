@@ -1,0 +1,17 @@
+<div class="product-card">
+  <div class="product-info">
+    <h3>{{ product.name }}</h3>
+    <p class="description">{{ product.description }}</p>
+    <div class="product-meta">
+      <span class="price">${{ product.price | number:'1.2-2' }}</span>
+      <span class="stock" [class.low]="product.stock < 5">
+        Stock: {{ product.stock }}
+      </span>
+    </div>
+  </div>
+
+  <div class="product-actions" *ngIf="isAdmin">
+    <button class="btn-edit" (click)="onEdit()">Editar</button>
+    <button class="btn-delete" (click)="onDelete()">Eliminar</button>
+  </div>
+</div>
